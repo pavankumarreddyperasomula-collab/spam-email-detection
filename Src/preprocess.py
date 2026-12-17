@@ -16,6 +16,7 @@ CURRENCY_PATTERN = re.compile(r"[£$€₹]")
 NUMBER_PATTERN = re.compile(r"\d+")
 SPECIAL_PATTERN = re.compile(r"[^a-z\s]")
 
+
 def clean_text(text):
     # 1. Remember style signals before lowercasing destroys them
     has_caps = len(re.findall(r"\b[A-Z]{3,}\b", text)) > 0
@@ -42,6 +43,18 @@ def clean_text(text):
 
     return " ".join(tokens)
 
+
+def find_signals(text):
+    return {
+        "urls": URL_PATTERN.findall(text),
+        "numbers": NUMBER_PATTERN.findall(text),
+        "currency": CURRENCY_PATTERN.findall(text),
+        "caps_words": re.findall(r"\b[A-Z]{3,}\b", text),
+        "exclaim_count": text.count("!"),
+    }
+
+
 if __name__ == "__main__":
-    print(clean_text("WINNER!! Claim your £1000 prize now at http://win.com"))
-    print(clean_text("Hey, are we still meeting at 5 for dinner?"))
+    sample = "WINNER!! Claim your £1000 prize now at http://win.com"
+    print(clean_text(sample))
+    print(find_signals(sample))
